@@ -16,24 +16,24 @@ Every signature is computed over `canonical_json(payload)`: JSON with sorted key
 
 ## Payload versions
 
-| Constant | Value | Contents |
-|---|---|---|
-| `CONSENSUS_PAYLOAD_V1` | `claudeway.consensus.v1` | `type`, `swarm`, `task_id`, `result` only |
+| Constant               | Value                    | Contents                                                                |
+| ---------------------- | ------------------------ | ----------------------------------------------------------------------- |
+| `CONSENSUS_PAYLOAD_V1` | `claudeway.consensus.v1` | `type`, `swarm`, `task_id`, `result` only                               |
 | `CONSENSUS_PAYLOAD_V2` | `claudeway.consensus.v2` | Adds `statements` (per-agent signed stances) and `quorum` (threshold k) |
 
 The aggregate signature covers the payload, so in a v2 receipt it covers the agent signatures too. v1 receipts remain valid forever; the verifier handles both.
 
 ## ConsensusReceipt fields
 
-| Field | Meaning |
-|---|---|
-| `payload` | The canonical consensus facts (dict; shape above) |
-| `algorithm` | Which `SignatureBackend` produced the aggregate signature (`ed25519`, `mldsa65`, ...) |
-| `public_key` | Hex-encoded verification key of the operator signer |
-| `signature` | Hex signature over sha256 of the canonical payload |
-| `payload_hash` | Hex sha256 of the canonical payload |
-| `signed_at` | UTC timestamp of signing |
-| `metadata` | Free-form, transport-specific hints — **not signed** |
+| Field          | Meaning                                                                               |
+| -------------- | ------------------------------------------------------------------------------------- |
+| `payload`      | The canonical consensus facts (dict; shape above)                                     |
+| `algorithm`    | Which `SignatureBackend` produced the aggregate signature (`ed25519`, `mldsa65`, ...) |
+| `public_key`   | Hex-encoded verification key of the operator signer                                   |
+| `signature`    | Hex signature over sha256 of the canonical payload                                    |
+| `payload_hash` | Hex sha256 of the canonical payload                                                   |
+| `signed_at`    | UTC timestamp of signing                                                              |
+| `metadata`     | Free-form, transport-specific hints — **not signed**                                  |
 
 Key methods and properties: `from_result(result, swarm_name="", task_id="", statements=None, quorum=None)` builds an unsigned receipt (statements are gathered from the responses' `statement` fields when omitted); `canonical_payload()` returns the exact string signatures are computed over; `is_signed` is true when signature, public key, and algorithm are all present; `to_dict()` serializes everything.
 
@@ -45,10 +45,10 @@ Each statement is a dict signed by its agent's own key. Envelope keys (`algorith
 
 The `SignatureBackend` ABC is intentionally tiny: `generate_keypair()` returns `(private_key_hex, public_key_hex)`, `sign(message, private_key_hex)` returns a hex signature, `verify(message, signature_hex, public_key_hex)` returns a bool. Receipt and statement convenience methods (`sign_receipt`, `verify_receipt`, `sign_statement`, `verify_statement`) are inherited.
 
-| Backend | `algorithm` | Dependency | Notes |
-|---|---|---|---|
-| `Ed25519Backend` (default) | `ed25519` | `cryptography` (already a base dep) | 64-byte signatures, no new native deps |
-| `MLDSABackend` | `mldsa65` | `tractum[pq]` (`dilithium-py`, pure Python) | ML-DSA-65, FIPS 204, NIST level 3; ~3.3 KB signatures, ~2 KB public keys |
+| Backend                    | `algorithm` | Dependency                                  | Notes                                                                    |
+| -------------------------- | ----------- | ------------------------------------------- | ------------------------------------------------------------------------ |
+| `Ed25519Backend` (default) | `ed25519`   | `cryptography` (already a base dep)         | 64-byte signatures, no new native deps                                   |
+| `MLDSABackend`             | `mldsa65`   | `tractum[pq]` (`dilithium-py`, pure Python) | ML-DSA-65, FIPS 204, NIST level 3; ~3.3 KB signatures, ~2 KB public keys |
 
 Receipts self-tag the algorithm when signed, so the same receipt shape works under either backend and consensus code never changes.
 

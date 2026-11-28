@@ -57,15 +57,15 @@ swarm = Swarm(config, consensus=Debate())        # revision round on disagreemen
 
 `ConsensusResult` fields:
 
-| Field | Meaning |
-|---|---|
-| `final_answer` | The winning answer text |
-| `method` | Strategy name: `weighted_vote` or `debate` |
-| `agent_count` | How many responses were aggregated |
-| `responses` | The `AgentResponse` list, each carrying its signed `statement` |
-| `agreement` | Agreement score in 0.0 through 1.0 (1 = full convergence) |
-| `rounds` | Rounds actually executed (1, or 2 for a run debate) |
-| `disagreed` | Explicit disagreement flag |
+| Field          | Meaning                                                        |
+| -------------- | -------------------------------------------------------------- |
+| `final_answer` | The winning answer text                                        |
+| `method`       | Strategy name: `weighted_vote` or `debate`                     |
+| `agent_count`  | How many responses were aggregated                             |
+| `responses`    | The `AgentResponse` list, each carrying its signed `statement` |
+| `agreement`    | Agreement score in 0.0 through 1.0 (1 = full convergence)      |
+| `rounds`       | Rounds actually executed (1, or 2 for a run debate)            |
+| `disagreed`    | Explicit disagreement flag                                     |
 
 `Swarm.process(task)` returns the completed `Task` whose `result` is this dict (`to_dict()` form). Observer events stream alongside: wire an `on_event` callback to receive `AgentCompleted` (per agent, inside the gather) and `ConsensusResolved` (once, at the end). Observer errors are swallowed so a buggy observer can never surface as an agent failure.
 

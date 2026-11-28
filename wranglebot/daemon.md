@@ -14,13 +14,13 @@ long as one agent run.
 
 ## Components
 
-| File | Role |
-| ---- | ---- |
-| `cli.ts` | Argument parsing (`parseArgs`) and the `main()` orchestration loop behind `bin/wranglebot.mjs`. |
-| `session.ts` | `SupervisorSession` — runs events through guardrails. |
-| `pipeline.ts` | `createPipeline` — builds a `SupervisorSession` with a fresh session id. |
-| `registry.ts` | `loadGuardrails` — discovers and instantiates guardrails. |
-| `claude-stream.ts` | `runClaudeStream` — spawns Claude Code and parses its stream-json. |
+| File               | Role                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| `cli.ts`           | Argument parsing (`parseArgs`) and the `main()` orchestration loop behind `bin/wranglebot.mjs`. |
+| `session.ts`       | `SupervisorSession` — runs events through guardrails.                                           |
+| `pipeline.ts`      | `createPipeline` — builds a `SupervisorSession` with a fresh session id.                        |
+| `registry.ts`      | `loadGuardrails` — discovers and instantiates guardrails.                                       |
+| `claude-stream.ts` | `runClaudeStream` — spawns Claude Code and parses its stream-json.                              |
 
 ## Lifecycle of one run
 

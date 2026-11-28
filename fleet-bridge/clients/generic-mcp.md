@@ -16,11 +16,11 @@ client that can spawn a subprocess and speak stdio MCP can use it.
 
 Virtually every stdio MCP client uses the same three fields:
 
-| Field | Value |
-|---|---|
-| `command` | `node` (or `npx`) |
-| `args` | absolute path to `dist/index.js` (the built server) |
-| `env` | optional: `FLEET_BRIDGE_AGENTS`, `FLEET_BRIDGE_HERMES`, timeout overrides |
+| Field     | Value                                                                     |
+| --------- | ------------------------------------------------------------------------- |
+| `command` | `node` (or `npx`)                                                         |
+| `args`    | absolute path to `dist/index.js` (the built server)                       |
+| `env`     | optional: `FLEET_BRIDGE_AGENTS`, `FLEET_BRIDGE_HERMES`, timeout overrides |
 
 ```json
 {

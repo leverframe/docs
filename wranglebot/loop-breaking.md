@@ -25,10 +25,10 @@ match byte-for-byte.
 
 The Nth identical attempt:
 
-| Attempts | Verdict | Reason |
-| -------- | ------- | ------ |
-| reaches `identicalWarnThreshold` (default 3) | `warn` | `loop-breaker: identical <tool> call attempted N times (warn threshold 3)` |
-| reaches `identicalDenyThreshold` (default 5) | `deny` | `loop-breaker: kill — identical <tool> call attempted N times (deny threshold 5)` |
+| Attempts                                     | Verdict | Reason                                                                            |
+| -------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
+| reaches `identicalWarnThreshold` (default 3) | `warn`  | `loop-breaker: identical <tool> call attempted N times (warn threshold 3)`        |
+| reaches `identicalDenyThreshold` (default 5) | `deny`  | `loop-breaker: kill — identical <tool> call attempted N times (deny threshold 5)` |
 
 The deny check runs first, so attempts 3–4 warn and attempt 5 kills.
 
@@ -74,12 +74,12 @@ This detector only warns; it never denies.
 
 All thresholds are constructor options (`LoopBreakerOptions`):
 
-| Option | Default | Effect |
-| ------ | ------- | ------ |
-| `identicalWarnThreshold` | 3 | Identical-call attempts before warn |
-| `identicalDenyThreshold` | 5 | Identical-call attempts before deny/kill |
-| `noProgressWarnThreshold` | 3 | Consecutive identical shell outputs before warn |
-| `failureDenyThreshold` | 4 | Repeats of the same failure signature before deny |
+| Option                    | Default | Effect                                            |
+| ------------------------- | ------- | ------------------------------------------------- |
+| `identicalWarnThreshold`  | 3       | Identical-call attempts before warn               |
+| `identicalDenyThreshold`  | 5       | Identical-call attempts before deny/kill          |
+| `noProgressWarnThreshold` | 3       | Consecutive identical shell outputs before warn   |
+| `failureDenyThreshold`    | 4       | Repeats of the same failure signature before deny |
 
 ## What a kill means
 

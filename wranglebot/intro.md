@@ -35,11 +35,11 @@ licensor. It is not MIT-licensed today.
 
 ## The exit-code contract
 
-| Code | Meaning |
-| ---- | ------- |
-| `0` | Agent finished clean; no deny verdict was issued. |
-| `1` | Setup or supervision error: bad CLI arguments, missing prompt, agent failed to spawn or exited non-zero. |
-| `2` | The agent was denied — killed by a loop-breaker signal or blocked by a guardrail deny. |
+| Code | Meaning                                                                                                  |
+| ---- | -------------------------------------------------------------------------------------------------------- |
+| `0`  | Agent finished clean; no deny verdict was issued.                                                        |
+| `1`  | Setup or supervision error: bad CLI arguments, missing prompt, agent failed to spawn or exited non-zero. |
+| `2`  | The agent was denied — killed by a loop-breaker signal or blocked by a guardrail deny.                   |
 
 Details and the full failure taxonomy: [Exit codes](./reference/exit-codes.md).
 

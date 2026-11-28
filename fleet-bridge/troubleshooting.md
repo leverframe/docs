@@ -89,7 +89,7 @@ Credentials never appear in tool output:
 If you think you are seeing a token in output, you are not — check the
 roster field names; the stripped-list shapes are the contract.
 
-If a secret *does* leak outside tool output (e.g. you pasted a real token
+If a secret _does_ leak outside tool output (e.g. you pasted a real token
 into an example file or issue), rotate it: change the gateway token, rebuild
 the roster, redeploy, restart.
 

@@ -12,11 +12,11 @@ sidebar_position: 9
 `bin/wranglebot.mjs` as `process.exitCode`). Final return:
 `return denied ? 2 : (code ?? 1)`.
 
-| Code | Meaning | Produced by |
-| ---- | ------- | ----------- |
-| `0` | Agent finished clean; no deny verdict was issued and the agent itself exited `0`. | Clean Claude Code run |
-| `1` | Setup or supervision error. | See taxonomy below |
-| `2` | The agent was denied — a loop-breaker kill or a guardrail deny fired. `denied` is set on the first `deny` verdict, the agent process is killed immediately, and the code wins over any other outcome. | Any guardrail returning `deny` |
+| Code | Meaning                                                                                                                                                                                               | Produced by                    |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `0`  | Agent finished clean; no deny verdict was issued and the agent itself exited `0`.                                                                                                                     | Clean Claude Code run          |
+| `1`  | Setup or supervision error.                                                                                                                                                                           | See taxonomy below             |
+| `2`  | The agent was denied — a loop-breaker kill or a guardrail deny fired. `denied` is set on the first `deny` verdict, the agent process is killed immediately, and the code wins over any other outcome. | Any guardrail returning `deny` |
 
 `warn` verdicts never change the exit code.
 
@@ -31,7 +31,7 @@ In order of occurrence:
    - `--workdir` or `--scope` missing its value (or the value itself starts
      with `--`)
    - empty prompt (no positional arguments)
-   Each prints `wranglebot: <message>` plus the usage line to stderr.
+     Each prints `wranglebot: <message>` plus the usage line to stderr.
 2. **Claude Code spawn failure**: the child emits an `error` event; stderr
    prints `wranglebot: claude spawn failed: <message>`. The child's exit code
    is then null, which the final expression maps to `1`.
@@ -43,7 +43,7 @@ In order of occurrence:
    - non-zero codex exit, including Windows code `9009` for a missing binary:
      `codex ("<path>") exited with code <n>`
    - no stdout stream: `codex ("<path>") produced no stdout stream`
-   Any of these prints to stderr and sets the run code to `1`.
+     Any of these prints to stderr and sets the run code to `1`.
 
 Note the precedence: a deny always maps to `2` regardless of the agent's own
 exit code, but a codex error path exits `1` before any deny can be recorded

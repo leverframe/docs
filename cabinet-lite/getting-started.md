@@ -26,23 +26,23 @@ npm start
 
 `package.json` scripts:
 
-| Script | Command | Meaning |
-|---|---|---|
-| `build` | `tsc` | compile TypeScript to `dist/` |
-| `start` | `node dist/index.js` | run the box |
-| `dev` | `tsc --watch` | rebuild on change |
-| `test` | build + `node --test "dist/test/*.test.js"` | run the test suite |
+| Script  | Command                                     | Meaning                       |
+| ------- | ------------------------------------------- | ----------------------------- |
+| `build` | `tsc`                                       | compile TypeScript to `dist/` |
+| `start` | `node dist/index.js`                        | run the box                   |
+| `dev`   | `tsc --watch`                               | rebuild on change             |
+| `test`  | build + `node --test "dist/test/*.test.js"` | run the test suite            |
 
 ## Environment variables
 
-| Var | Required | Default | Meaning |
-|---|---|---|---|
-| `FLEET_BRIDGE_AGENTS` | yes (for OpenClaw agents) | unset | path to the OpenClaw roster JSON |
-| `FLEET_BRIDGE_HERMES` | yes (for Hermes agents) | unset | path to the Hermes roster JSON |
-| `FLEET_BRIDGE_GENERIC` | no | unset | path to the generic-runtime roster JSON |
-| `CABINET_URL` | no | unset | Cabinet base URL, consumed read-only; unset = `needs_you` plate degrades |
-| `FLEET_HEALTH_URL` | no | unset | fleet-health aggregate base URL; unset = `fleet_health` plate degrades |
-| `PORT` | no | `9100` | listen port |
+| Var                    | Required                  | Default | Meaning                                                                  |
+| ---------------------- | ------------------------- | ------- | ------------------------------------------------------------------------ |
+| `FLEET_BRIDGE_AGENTS`  | yes (for OpenClaw agents) | unset   | path to the OpenClaw roster JSON                                         |
+| `FLEET_BRIDGE_HERMES`  | yes (for Hermes agents)   | unset   | path to the Hermes roster JSON                                           |
+| `FLEET_BRIDGE_GENERIC` | no                        | unset   | path to the generic-runtime roster JSON                                  |
+| `CABINET_URL`          | no                        | unset   | Cabinet base URL, consumed read-only; unset = `needs_you` plate degrades |
+| `FLEET_HEALTH_URL`     | no                        | unset   | fleet-health aggregate base URL; unset = `fleet_health` plate degrades   |
+| `PORT`                 | no                        | `9100`  | listen port                                                              |
 
 Notes:
 

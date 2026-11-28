@@ -11,13 +11,13 @@ sidebar_position: 10
 The `needs_you` and `fleet_health` plates degrade to a bordered error slot
 rather than crashing. The error strings in the slot map to causes:
 
-| Error text | Cause | Fix |
-|---|---|---|
-| `CABINET_URL not configured` / `FLEET_HEALTH_URL not configured` | env var unset | set the URL and restart (URLs are read at startup) |
-| `HTTP <status>` | backend answered non-2xx | check the backend's own health and auth |
+| Error text                                                       | Cause                                                      | Fix                                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `CABINET_URL not configured` / `FLEET_HEALTH_URL not configured` | env var unset                                              | set the URL and restart (URLs are read at startup)                      |
+| `HTTP <status>`                                                  | backend answered non-2xx                                   | check the backend's own health and auth                                 |
 | `unexpected /api/tasks shape` / `unexpected /fleet-health shape` | backend returned JSON that does not match the plate schema | verify the backend version; the plate trusts nothing it cannot validate |
-| timeout message | backend slower than the 5 s abort timeout | check network path or backend latency |
-| DNS / ECONNREFUSED text | backend unreachable | check host, port, and routing from the box host |
+| timeout message                                                  | backend slower than the 5 s abort timeout                  | check network path or backend latency                                   |
+| DNS / ECONNREFUSED text                                          | backend unreachable                                        | check host, port, and routing from the box host                         |
 
 Degraded plates retry every 30 s and recover on their own — no restart
 needed once the backend is healthy again. Before the first completed poll

@@ -11,14 +11,14 @@ sidebar_position: 6
 The feed is the "what happened" journal. Each entry (`FeedEntry` in
 `feed.ts`) carries:
 
-| Field | Meaning |
-|---|---|
-| `ts` | timestamp, stamped by the server at insertion |
+| Field     | Meaning                                                                             |
+| --------- | ----------------------------------------------------------------------------------- |
+| `ts`      | timestamp, stamped by the server at insertion                                       |
 | `runtime` | provenance label — `openclaw` / `hermes` / `mcp` today, any roster label in general |
-| `agent` | agent name |
-| `summary` | one-line description |
-| `ms` | latency in milliseconds (`0` renders as an em dash) |
-| `ok` | success flag |
+| `agent`   | agent name                                                                          |
+| `summary` | one-line description                                                                |
+| `ms`      | latency in milliseconds (`0` renders as an em dash)                                 |
+| `ok`      | success flag                                                                        |
 
 Storage is an in-memory ring buffer capped at 500 entries, newest first.
 Restarts reset the feed — it is a journal, not a store.
@@ -35,11 +35,11 @@ carries runtime provenance.
 
 Each row renders a badge after the agent name:
 
-| Label | Badge style |
-|---|---|
-| `openclaw` | amber (`b-oc`) |
-| `hermes` | steel (`b-he`) |
-| `mcp` | muted gray (`b-mcp`) |
+| Label         | Badge style                                                                                                       |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `openclaw`    | amber (`b-oc`)                                                                                                    |
+| `hermes`      | steel (`b-he`)                                                                                                    |
+| `mcp`         | muted gray (`b-mcp`)                                                                                              |
 | anything else | generic steel badge (`b-x`) with the label uppercased — e.g. a generic roster entry labeled `khoj` renders `KHOJ` |
 
 The RUNTIMES side-rail in the sidebar counts every distinct label across

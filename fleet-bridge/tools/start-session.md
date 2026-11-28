@@ -15,9 +15,9 @@ agent gateway under this key — the bridge itself stores nothing.
 
 ## Arguments
 
-| Argument | Type | Required | Notes |
-|---|---|---|---|
-| `agent` | string | no | Agent name to validate. The returned key works for any agent, but pre-validation surfaces typos early. |
+| Argument | Type   | Required | Notes                                                                                                  |
+| -------- | ------ | -------- | ------------------------------------------------------------------------------------------------------ |
+| `agent`  | string | no       | Agent name to validate. The returned key works for any agent, but pre-validation surfaces typos early. |
 
 ## Return value
 
@@ -27,13 +27,18 @@ UUID string.
 ## Example call
 
 ```json
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"start_session","arguments":{"name":"researcher"}}}
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": { "name": "start_session", "arguments": { "name": "researcher" } }
+}
 ```
 
 Example result:
 
 ```json
-{"session_key":"00000000-0000-4000-8000-000000000000"}
+{ "session_key": "00000000-0000-4000-8000-000000000000" }
 ```
 
 Then use it in `invoke_agent` as the `session_key` argument. The key is

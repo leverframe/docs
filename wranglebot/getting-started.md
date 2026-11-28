@@ -97,7 +97,9 @@ Claude Code PreToolUse hook so edit-tool calls are gated inline:
 ```json
 {
   "hooks": {
-    "PreToolUse": [{ "hooks": [{ "type": "command", "command": "wranglebot-hook" }] }]
+    "PreToolUse": [
+      { "hooks": [{ "type": "command", "command": "wranglebot-hook" }] }
+    ]
   }
 }
 ```

@@ -27,9 +27,7 @@ With `pip install tractum[mcp]`, the `verify_consensus` tool does the full check
   "quorum": 3,
   "valid_statements": 3,
   "total_statements": 3,
-  "statements": [
-    {"agent": "A", "valid": true, "reason": ""}
-  ]
+  "statements": [{ "agent": "A", "valid": true, "reason": "" }]
 }
 ```
 

@@ -16,10 +16,10 @@ The repository has two compose files. Only the root one defines active services.
 
 `docker compose up killer-bench` reproduces the killer benchmark (Tractum vs CrewAI vs single Claude, blind judge, N runs) from cold. The reviewer brings only an Anthropic API key; compose handles the relay, the Python image, the deps, and stages the report to a mounted volume.
 
-| Service | Image | Purpose | Ports |
-|---|---|---|---|
-| `relay` | `golang:1.26-alpine` (builds `fiatjaf/nak` from source into `/go/bin/nak`) | Reference Nostr relay (`nak serve`) for the test suite and `buzz_consensus_demo.py` | `10547:10547` |
-| `killer-bench` | built from `benchmarks/Dockerfile` as `tractum/killer-bench:latest` | Runs `benchmarks/run.sh`, which validates the key, runs `examples/killer_demo.py`, and copies the report out | none |
+| Service        | Image                                                                      | Purpose                                                                                                      | Ports         |
+| -------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------- |
+| `relay`        | `golang:1.26-alpine` (builds `fiatjaf/nak` from source into `/go/bin/nak`) | Reference Nostr relay (`nak serve`) for the test suite and `buzz_consensus_demo.py`                          | `10547:10547` |
+| `killer-bench` | built from `benchmarks/Dockerfile` as `tractum/killer-bench:latest`        | Runs `benchmarks/run.sh`, which validates the key, runs `examples/killer_demo.py`, and copies the report out | none          |
 
 Details:
 
@@ -44,14 +44,14 @@ pip install tractum[runner]
 
 Configuration comes from environment variables with the `CLAUDWAY_` prefix (`api/config.py`, pydantic-settings, also reads a `.env` file). Active settings:
 
-| Env var | Default | Meaning |
-|---|---|---|
-| `CLAUDWAY_API_HOST` | `0.0.0.0` | Bind host |
-| `CLAUDWAY_API_PORT` | `8000` | Bind port |
-| `CLAUDWAY_DEBUG` | `false` | Debug mode |
-| `CLAUDWAY_SECRET_KEY` | `change-me-in-production` | JWT signing secret |
-| `CLAUDWAY_ALGORITHM` | `HS256` | JWT algorithm |
-| `CLAUDWAY_ACCESS_TOKEN_EXPIRE_MINUTES` | `30` | Token lifetime |
+| Env var                                | Default                   | Meaning            |
+| -------------------------------------- | ------------------------- | ------------------ |
+| `CLAUDWAY_API_HOST`                    | `0.0.0.0`                 | Bind host          |
+| `CLAUDWAY_API_PORT`                    | `8000`                    | Bind port          |
+| `CLAUDWAY_DEBUG`                       | `false`                   | Debug mode         |
+| `CLAUDWAY_SECRET_KEY`                  | `change-me-in-production` | JWT signing secret |
+| `CLAUDWAY_ALGORITHM`                   | `HS256`                   | JWT algorithm      |
+| `CLAUDWAY_ACCESS_TOKEN_EXPIRE_MINUTES` | `30`                      | Token lifetime     |
 
 Deprecated settings still present in the schema (`CLAUDWAY_DATABASE_URL`, `CLAUDWAY_REDIS_URL`, `CLAUDWAY_NATS_URL`, `CLAUDWAY_CLAUDE_FLOW_URL`, `CLAUDWAY_STRIPE_*`, `CLAUDWAY_RATE_LIMIT_*`) are not used by the current runtime — multi-tenancy, billing, templates, and gateway routes are archived under `api/platform-deprecated/` and their routers are commented out in `api/main.py`. A sample `.env` covering the full deprecated schema is in `.env.example`; treat it as reference, not as a required file.
 
@@ -59,14 +59,14 @@ Deprecated settings still present in the schema (`CLAUDWAY_DATABASE_URL`, `CLAUD
 
 The app mounts one active router (`api/agents/router.py`) under the prefix `/v1/agents`, plus a health endpoint:
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/health` | Liveness probe; returns `{"status": "healthy", "version": "0.1.0"}` |
-| POST | `/v1/agents/` | Deploy a swarm (`DeployAgentRequest`: `name`, `description`, `agents`, optional `template_id`, `config`) — 201 |
-| GET | `/v1/agents/` | List agents across swarms (`status`, `limit=100`, `offset=0` query params) |
-| POST | `/v1/agents/{swarm_id}/task` | Submit a task to a swarm (`SendMessageRequest`: `task_description`, `task_data`, optional `user_id`) |
-| POST | `/v1/agents/coordinator` | Create a coordinator with specialists (`CreateCoordinatorRequest`: `name`, `specialists`) — 201 |
-| GET | `/v1/agents/status` | Runtime status snapshot |
+| Method | Path                         | Purpose                                                                                                        |
+| ------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| GET    | `/health`                    | Liveness probe; returns `{"status": "healthy", "version": "0.1.0"}`                                            |
+| POST   | `/v1/agents/`                | Deploy a swarm (`DeployAgentRequest`: `name`, `description`, `agents`, optional `template_id`, `config`) — 201 |
+| GET    | `/v1/agents/`                | List agents across swarms (`status`, `limit=100`, `offset=0` query params)                                     |
+| POST   | `/v1/agents/{swarm_id}/task` | Submit a task to a swarm (`SendMessageRequest`: `task_description`, `task_data`, optional `user_id`)           |
+| POST   | `/v1/agents/coordinator`     | Create a coordinator with specialists (`CreateCoordinatorRequest`: `name`, `specialists`) — 201                |
+| GET    | `/v1/agents/status`          | Runtime status snapshot                                                                                        |
 
 A `dashboard/` directory ships a Next.js frontend for the runner (separate `package.json`, run with its own toolchain; it is not part of the SDK wheel — `pyproject.toml` installs only the `tractum` package).
 

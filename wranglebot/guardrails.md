@@ -44,11 +44,11 @@ options (`LoopBreakerOptions`, `ScopeGuardOptions`, `AstGateOptions`).
 
 ## Summary table
 
-| Guardrail | What it does |
-| --------- | ------------ |
-| `ast-gate` | Tree-sitter parse of Edit/Write content (TS + Python). Denies `child_process`/`subprocess`; warns on destructive deletes outside the workdir, Python `eval`/`exec`, network egress. Parse errors fail open. |
-| `scope-guard` | Real path containment (resolve + relative, Windows-safe). Denies writes outside the workdir/scope and to CI/config surfaces; warns on package-manifest writes. |
-| `loop-breaker` | Deterministic kill signals: identical (tool, input) fingerprint, byte-identical shell output streaks, repeated test-failure hashes. All thresholds configurable. See [Loop-breaking](./loop-breaking.md). |
+| Guardrail      | What it does                                                                                                                                                                                                |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ast-gate`     | Tree-sitter parse of Edit/Write content (TS + Python). Denies `child_process`/`subprocess`; warns on destructive deletes outside the workdir, Python `eval`/`exec`, network egress. Parse errors fail open. |
+| `scope-guard`  | Real path containment (resolve + relative, Windows-safe). Denies writes outside the workdir/scope and to CI/config surfaces; warns on package-manifest writes.                                              |
+| `loop-breaker` | Deterministic kill signals: identical (tool, input) fingerprint, byte-identical shell output streaks, repeated test-failure hashes. All thresholds configurable. See [Loop-breaking](./loop-breaking.md).   |
 
 ---
 
@@ -73,16 +73,16 @@ exception in the hook path also fails open (`src/hooks/cc-hook.ts`).
 
 **Rule table** (`AST_RULES`, data-only; extend the table, not the engine):
 
-| Rule id | Action | Languages | Matches |
-| ------- | ------ | --------- | ------- |
-| `node-child-process` | deny | ts, tsx | Import/require/import of `child_process` or `node:child_process` |
-| `python-subprocess` | deny | py | Import of `subprocess`; calls to `subprocess.run`, `subprocess.call`, `subprocess.check_call`, `subprocess.check_output`, `subprocess.Popen`, `subprocess.getoutput`, `subprocess.getstatusoutput` |
-| `destructive-delete` | warn | ts, tsx, py | Calls to `fs.rmSync`, `fs.rm`, `fsPromises.rm`, `rimraf`, `shutil.rmtree`, `os.remove`, `os.removedirs`, `os.unlink`, plus bare `rmSync`, `rimraf`, `rmtree` |
-| `python-eval-exec` | warn | py | Bare callees `eval` and `exec` |
-| `network-egress` | warn | ts, tsx, py | Bare `fetch`; any callee whose first dotted segment is `axios`, `requests`, `httpx`, `urllib`, `http`, `https`, `got`, `superagent`, `node-fetch` |
+| Rule id              | Action | Languages   | Matches                                                                                                                                                                                            |
+| -------------------- | ------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node-child-process` | deny   | ts, tsx     | Import/require/import of `child_process` or `node:child_process`                                                                                                                                   |
+| `python-subprocess`  | deny   | py          | Import of `subprocess`; calls to `subprocess.run`, `subprocess.call`, `subprocess.check_call`, `subprocess.check_output`, `subprocess.Popen`, `subprocess.getoutput`, `subprocess.getstatusoutput` |
+| `destructive-delete` | warn   | ts, tsx, py | Calls to `fs.rmSync`, `fs.rm`, `fsPromises.rm`, `rimraf`, `shutil.rmtree`, `os.remove`, `os.removedirs`, `os.unlink`, plus bare `rmSync`, `rimraf`, `rmtree`                                       |
+| `python-eval-exec`   | warn   | py          | Bare callees `eval` and `exec`                                                                                                                                                                     |
+| `network-egress`     | warn   | ts, tsx, py | Bare `fetch`; any callee whose first dotted segment is `axios`, `requests`, `httpx`, `urllib`, `http`, `https`, `got`, `superagent`, `node-fetch`                                                  |
 
 **Deletion path check:** for `destructive-delete`, if the first call argument
-is a string literal that resolves *inside* the session workdir, no verdict is
+is a string literal that resolves _inside_ the session workdir, no verdict is
 emitted for that call — deleting inside the workdir is fine. Relative paths
 resolve against the workdir; `~` paths and empty strings are undeterminable
 and still warn.

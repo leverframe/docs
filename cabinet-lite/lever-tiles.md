@@ -14,11 +14,11 @@ name, its role, a lever slot graphic, and a runtime tag.
 
 The state dot in the tile's top-right corner is driven by the health cache:
 
-| State | Dot | When |
-|---|---|---|
-| `live` | solid green (`#00C853`) | health result has no `error` and `ok` is true |
-| `down` | red (`#E5484D`) plus a red-tinted tile border | health result carries an `error` (probe failed, timed out, non-JSON) |
-| `idle` | gray, 40 percent opacity | no health result yet, or the entry is not health-displayed (see below) |
+| State  | Dot                                           | When                                                                   |
+| ------ | --------------------------------------------- | ---------------------------------------------------------------------- |
+| `live` | solid green (`#00C853`)                       | health result has no `error` and `ok` is true                          |
+| `down` | red (`#E5484D`) plus a red-tinted tile border | health result carries an `error` (probe failed, timed out, non-JSON)   |
+| `idle` | gray, 40 percent opacity                      | no health result yet, or the entry is not health-displayed (see below) |
 
 Health semantics come from `fleet.ts`: each OpenClaw and generic entry is
 polled with HTTP GET at its `healthPath` (default `/health`), 5 s timeout,

@@ -24,7 +24,12 @@ A text content block containing JSON — the `agents.json` roster with only the
 ## Example call
 
 ```json
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"list_agents","arguments":{}}}
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": { "name": "list_agents", "arguments": {} }
+}
 ```
 
 Example result for the roster in [Configuration](../configuration.md):

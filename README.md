@@ -6,11 +6,11 @@ Documentation site for the Leverframe agent-infrastructure stack.
 
 Sections:
 
-| Section | Product | Repo |
-|---|---|---|
-| `/fleet-bridge` | fleet-bridge — bridge OpenClaw/Hermes agents to any MCP client | [leverframe/fleet-bridge](https://github.com/leverframe/fleet-bridge) |
-| `/wranglebot` | wranglebot — deterministic guardrails, loop-breaking, .curt emission | [leverframe/wranglebot](https://github.com/leverframe/wranglebot) |
-| `/tractum` | tractum — verifiable multi-agent consensus with cryptographic receipts | [leverframe/tractum](https://github.com/leverframe/tractum) |
+| Section         | Product                                                                | Repo                                                                  |
+| --------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `/fleet-bridge` | fleet-bridge — bridge OpenClaw/Hermes agents to any MCP client         | [leverframe/fleet-bridge](https://github.com/leverframe/fleet-bridge) |
+| `/wranglebot`   | wranglebot — deterministic guardrails, loop-breaking, .curt emission   | [leverframe/wranglebot](https://github.com/leverframe/wranglebot)     |
+| `/tractum`      | tractum — verifiable multi-agent consensus with cryptographic receipts | [leverframe/tractum](https://github.com/leverframe/tractum)           |
 
 ## Local development
 

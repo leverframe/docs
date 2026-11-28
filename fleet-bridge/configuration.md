@@ -15,10 +15,10 @@ environment variables. No CLI flags, no config wizard.
 
 At startup the bridge reads both rosters once, at module load:
 
-| File | Contents | Path source |
-|---|---|---|
-| `agents.json` | OpenClaw agents (HTTP gateway) | `FLEET_BRIDGE_AGENTS`, default `<repoRoot>/agents.json` |
-| `hermes-agents.json` | Hermes agents (SSH + CLI) | `FLEET_BRIDGE_HERMES`, default `<repoRoot>/hermes-agents.json` |
+| File                 | Contents                       | Path source                                                    |
+| -------------------- | ------------------------------ | -------------------------------------------------------------- |
+| `agents.json`        | OpenClaw agents (HTTP gateway) | `FLEET_BRIDGE_AGENTS`, default `<repoRoot>/agents.json`        |
+| `hermes-agents.json` | Hermes agents (SSH + CLI)      | `FLEET_BRIDGE_HERMES`, default `<repoRoot>/hermes-agents.json` |
 
 Both files use the same top-level shape: `{"agents": [ ... ]}` — one array
 entry per agent.
@@ -53,15 +53,15 @@ files `chmod 600`; they are gitignored and contain secrets.
 }
 ```
 
-| Field | Type | Required | Notes |
-|---|---|---|---|
-| `name` | string | yes | Unique. The value clients pass to `invoke_agent`, `agent_health`, and `start_session`. |
-| `role` | string | yes | Free text, shown in `list_agents` output. |
-| `tier` | string | no | Your own metadata (e.g. `pro`, `free`). Pass-through only; the bridge never reads it. |
-| `model` | string | no | Model name sent in the chat-completions body. Defaults to `openclaw` when omitted, which is what OpenClaw gateways expect. Set a real model name to target any OpenAI-compatible gateway. |
-| `port` | number | yes | Gateway port. The bridge calls `http://{host}:{port}/health` and `/v1/chat/completions`. |
-| `host` | string | yes | IP or hostname of the gateway. |
-| `token` | string | yes | Gateway auth token, sent as `Authorization: Bearer {token}`. |
+| Field   | Type   | Required | Notes                                                                                                                                                                                     |
+| ------- | ------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`  | string | yes      | Unique. The value clients pass to `invoke_agent`, `agent_health`, and `start_session`.                                                                                                    |
+| `role`  | string | yes      | Free text, shown in `list_agents` output.                                                                                                                                                 |
+| `tier`  | string | no       | Your own metadata (e.g. `pro`, `free`). Pass-through only; the bridge never reads it.                                                                                                     |
+| `model` | string | no       | Model name sent in the chat-completions body. Defaults to `openclaw` when omitted, which is what OpenClaw gateways expect. Set a real model name to target any OpenAI-compatible gateway. |
+| `port`  | number | yes      | Gateway port. The bridge calls `http://{host}:{port}/health` and `/v1/chat/completions`.                                                                                                  |
+| `host`  | string | yes      | IP or hostname of the gateway.                                                                                                                                                            |
+| `token` | string | yes      | Gateway auth token, sent as `Authorization: Bearer {token}`.                                                                                                                              |
 
 `token` is a secret. It is stripped from `list_agents` output and never
 appears in any tool result. Never commit the file, never paste real tokens
@@ -84,14 +84,14 @@ into examples or issues.
 }
 ```
 
-| Field | Type | Required | Notes |
-|---|---|---|---|
-| `name` | string | yes | Unique. Passed to `invoke_hermes` and `list_hermes_agents`. |
-| `role` | string | yes | Free text, shown in `list_hermes_agents` output. |
-| `model` | string | no | Display metadata only; the bridge never reads it. |
-| `host` | string | yes | Host the bridge SSHes into. |
-| `ssh_user` | string | yes | Remote SSH user. Key-based auth must already work (`BatchMode=yes` — no password prompts). |
-| `binary` | string | yes | Absolute path to the Hermes CLI on the remote host. Invoked as `ssh {ssh_user}@{host} {binary} -z '<prompt>'`. |
+| Field      | Type   | Required | Notes                                                                                                          |
+| ---------- | ------ | -------- | -------------------------------------------------------------------------------------------------------------- |
+| `name`     | string | yes      | Unique. Passed to `invoke_hermes` and `list_hermes_agents`.                                                    |
+| `role`     | string | yes      | Free text, shown in `list_hermes_agents` output.                                                               |
+| `model`    | string | no       | Display metadata only; the bridge never reads it.                                                              |
+| `host`     | string | yes      | Host the bridge SSHes into.                                                                                    |
+| `ssh_user` | string | yes      | Remote SSH user. Key-based auth must already work (`BatchMode=yes` — no password prompts).                     |
+| `binary`   | string | yes      | Absolute path to the Hermes CLI on the remote host. Invoked as `ssh {ssh_user}@{host} {binary} -z '<prompt>'`. |
 
 `ssh_user` and `binary` are stripped from `list_hermes_agents` output (they
 leak your infra layout to anyone with client access). `model` is displayed.
@@ -153,12 +153,12 @@ root as skeletons.
 
 ## Environment variables
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `FLEET_BRIDGE_AGENTS` | `<repoRoot>/agents.json` | Path to the OpenClaw roster. |
-| `FLEET_BRIDGE_HERMES` | `<repoRoot>/hermes-agents.json` | Path to the Hermes roster. |
-| `FLEET_BRIDGE_HEALTH_TIMEOUT_MS` | `5000` | Abort timeout for `agent_health` HTTP calls. |
-| `FLEET_BRIDGE_INVOKE_TIMEOUT_MS` | `60000` | Default timeout for `invoke_agent` / `invoke_hermes` when the call omits `timeout_ms`. |
+| Variable                         | Default                         | Purpose                                                                                |
+| -------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------- |
+| `FLEET_BRIDGE_AGENTS`            | `<repoRoot>/agents.json`        | Path to the OpenClaw roster.                                                           |
+| `FLEET_BRIDGE_HERMES`            | `<repoRoot>/hermes-agents.json` | Path to the Hermes roster.                                                             |
+| `FLEET_BRIDGE_HEALTH_TIMEOUT_MS` | `5000`                          | Abort timeout for `agent_health` HTTP calls.                                           |
+| `FLEET_BRIDGE_INVOKE_TIMEOUT_MS` | `60000`                         | Default timeout for `invoke_agent` / `invoke_hermes` when the call omits `timeout_ms`. |
 
 Non-numeric or non-positive values for the two timeout variables fall back
 silently to the default. A per-call `timeout_ms` tool argument overrides the

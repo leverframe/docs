@@ -29,11 +29,11 @@ npm run build   # emits dist/index.js (tsc)
 
 `package.json` scripts:
 
-| Script | Command | What it does |
-|---|---|---|
-| `build` | `tsc` | Compiles `index.ts` to `dist/index.js` |
-| `start` | `node dist/index.js` | Runs the built server |
-| `dev` | `tsx index.ts` | Runs the TypeScript source directly |
+| Script  | Command              | What it does                           |
+| ------- | -------------------- | -------------------------------------- |
+| `build` | `tsc`                | Compiles `index.ts` to `dist/index.js` |
+| `start` | `node dist/index.js` | Runs the built server                  |
+| `dev`   | `tsx index.ts`       | Runs the TypeScript source directly    |
 
 The npm `bin` entry `fleet-bridge` (`bin/fleet-bridge.js`) is a two-line
 wrapper that imports `../dist/index.js` — build first, then `npx

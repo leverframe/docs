@@ -10,9 +10,9 @@ sidebar_position: 10
 
 `@wranglebot/cli` installs two binaries (`bin` field in `package.json`):
 
-| Binary | Entry | Purpose |
-| ------ | ----- | ------- |
-| `wranglebot` | `bin/wranglebot.mjs` | Supervisor CLI |
+| Binary            | Entry                     | Purpose                     |
+| ----------------- | ------------------------- | --------------------------- |
+| `wranglebot`      | `bin/wranglebot.mjs`      | Supervisor CLI              |
 | `wranglebot-hook` | `bin/wranglebot-hook.mjs` | Claude Code PreToolUse hook |
 
 ## wranglebot
@@ -25,23 +25,23 @@ The usage string is literal, from `src/daemon/cli.ts`.
 
 ### Subcommands
 
-| Subcommand | Description |
-| ---------- | ----------- |
-| `run` | The only subcommand. Spawns the agent under supervision. |
+| Subcommand | Description                                              |
+| ---------- | -------------------------------------------------------- |
+| `run`      | The only subcommand. Spawns the agent under supervision. |
 
 ### Positional arguments
 
-| Argument | Required | Description |
-| -------- | -------- | ----------- |
-| agent | yes | Exactly `claude-code` or `codex`. Any other value is rejected. |
-| prompt | yes | One or more positional words, joined with single spaces into the prompt. Must be non-empty. |
+| Argument | Required | Description                                                                                 |
+| -------- | -------- | ------------------------------------------------------------------------------------------- |
+| agent    | yes      | Exactly `claude-code` or `codex`. Any other value is rejected.                              |
+| prompt   | yes      | One or more positional words, joined with single spaces into the prompt. Must be non-empty. |
 
 ### Flags
 
-| Flag | Repeatable | Description |
-| ---- | ---------- | ----------- |
+| Flag            | Repeatable     | Description                                                                                                                                                                            |
+| --------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--workdir DIR` | no (last wins) | Project root: containment root for `scope-guard`, deletion-path root for `ast-gate`, `cwd` for the spawned agent, and flush directory for `.curt` output. Defaults to `process.cwd()`. |
-| `--scope PATH` | yes | Additional allowed write root handed to `scope-guard` as `allowedPaths`. An entry covering a path also overrides the default denied patterns for that path. |
+| `--scope PATH`  | yes            | Additional allowed write root handed to `scope-guard` as `allowedPaths`. An entry covering a path also overrides the default denied patterns for that path.                            |
 
 Any other flag beginning with `--` is an unknown-flag error. A flag value that
 is missing or starts with `--` is rejected. All argument errors exit `1` with
@@ -53,8 +53,8 @@ by the Codex observer's spawn wrapper, not by argument parsing.)
 
 ### Environment variables
 
-| Variable | Used by | Description |
-| -------- | ------- | ----------- |
+| Variable     | Used by        | Description                                |
+| ------------ | -------------- | ------------------------------------------ |
 | `CODEX_PATH` | Codex observer | Path to the codex binary; default `codex`. |
 
 ### Runtime output

@@ -20,12 +20,12 @@ write path.
 
 The box is organized around four questions:
 
-| Question | Surface | Status in v1 |
-|---|---|---|
-| What needs me? | The `needs_you` plate (attention banner) | live |
-| Who's free? | Lever tiles with live/down/idle states | live |
-| What happened? | The pull feed with runtime provenance | live |
-| Act from here? | The invoke panel | wired, GO-gated OFF |
+| Question       | Surface                                  | Status in v1        |
+| -------------- | ---------------------------------------- | ------------------- |
+| What needs me? | The `needs_you` plate (attention banner) | live                |
+| Who's free?    | Lever tiles with live/down/idle states   | live                |
+| What happened? | The pull feed with runtime provenance    | live                |
+| Act from here? | The invoke panel                         | wired, GO-gated OFF |
 
 See [plates](./plates.md), [lever tiles](./lever-tiles.md), the
 [pull feed](./pull-feed.md), and the [invoke panel](./invoke-panel.md).

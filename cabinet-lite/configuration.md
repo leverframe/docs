@@ -11,14 +11,14 @@ roster files. It has no config file of its own.
 
 ## Environment variables
 
-| Var | Default | Meaning |
-|---|---|---|
-| `FLEET_BRIDGE_AGENTS` | (unset) | path to the OpenClaw roster JSON |
-| `FLEET_BRIDGE_HERMES` | (unset) | path to the Hermes roster JSON |
-| `FLEET_BRIDGE_GENERIC` | (unset) | path to the generic-runtime roster JSON |
-| `CABINET_URL` | (unset) | Cabinet base URL, read-only; unset degrades the `needs_you` plate |
-| `FLEET_HEALTH_URL` | (unset) | fleet-health aggregate base URL; unset degrades the `fleet_health` plate |
-| `PORT` | `9100` | listen port (read once at startup) |
+| Var                    | Default | Meaning                                                                  |
+| ---------------------- | ------- | ------------------------------------------------------------------------ |
+| `FLEET_BRIDGE_AGENTS`  | (unset) | path to the OpenClaw roster JSON                                         |
+| `FLEET_BRIDGE_HERMES`  | (unset) | path to the Hermes roster JSON                                           |
+| `FLEET_BRIDGE_GENERIC` | (unset) | path to the generic-runtime roster JSON                                  |
+| `CABINET_URL`          | (unset) | Cabinet base URL, read-only; unset degrades the `needs_you` plate        |
+| `FLEET_HEALTH_URL`     | (unset) | fleet-health aggregate base URL; unset degrades the `fleet_health` plate |
+| `PORT`                 | `9100`  | listen port (read once at startup)                                       |
 
 All roster paths are read at startup into memory; the files are re-read
 only on process restart. URLs accept any base the Node `fetch` can reach
@@ -54,17 +54,17 @@ fleet-bridge's `agents.json` / `hermes-agents.json`.
 }
 ```
 
-| Field | Required | Meaning |
-|---|---|---|
-| `name` | yes | agent name — key for health lookups and feed entries |
-| `role` | yes | one-line role, shown on the lever tile |
-| `tier` | no | fleet tier (e.g. `worker`) |
-| `model` | no | model the agent runs |
-| `host` | yes | hostname reachable from the box |
-| `port` | yes | gateway port — polled at the health path |
-| `token` | yes | gateway token; never leaves the box (v2 use) |
-| `runtime` | no | display label; defaults to `openclaw` |
-| `healthPath` | no | probe path; defaults to `/health` |
+| Field        | Required | Meaning                                              |
+| ------------ | -------- | ---------------------------------------------------- |
+| `name`       | yes      | agent name — key for health lookups and feed entries |
+| `role`       | yes      | one-line role, shown on the lever tile               |
+| `tier`       | no       | fleet tier (e.g. `worker`)                           |
+| `model`      | no       | model the agent runs                                 |
+| `host`       | yes      | hostname reachable from the box                      |
+| `port`       | yes      | gateway port — polled at the health path             |
+| `token`      | yes      | gateway token; never leaves the box (v2 use)         |
+| `runtime`    | no       | display label; defaults to `openclaw`                |
+| `healthPath` | no       | probe path; defaults to `/health`                    |
 
 ### Hermes roster (`FLEET_BRIDGE_HERMES`)
 
@@ -83,15 +83,15 @@ fleet-bridge's `agents.json` / `hermes-agents.json`.
 }
 ```
 
-| Field | Required | Meaning |
-|---|---|---|
-| `name` | yes | agent name |
-| `role` | yes | one-line role, shown on the lever tile |
-| `model` | no | model the agent runs |
-| `host` | yes | host the agent lives on |
-| `ssh_user` | yes | SSH user for Hermes invocations (v2) |
-| `binary` | yes | Hermes binary path/name on the host (v2) |
-| `runtime` | no | display label; defaults to `hermes` |
+| Field      | Required | Meaning                                  |
+| ---------- | -------- | ---------------------------------------- |
+| `name`     | yes      | agent name                               |
+| `role`     | yes      | one-line role, shown on the lever tile   |
+| `model`    | no       | model the agent runs                     |
+| `host`     | yes      | host the agent lives on                  |
+| `ssh_user` | yes      | SSH user for Hermes invocations (v2)     |
+| `binary`   | yes      | Hermes binary path/name on the host (v2) |
+| `runtime`  | no       | display label; defaults to `hermes`      |
 
 Hermes entries are not polled in v1 — they render static `idle` tiles and
 report `"ssh"` status in the snapshot.
@@ -125,16 +125,16 @@ entries (same timeout, stagger, cache, live-down transitions) at their own
 }
 ```
 
-| Field | Required | Meaning |
-|---|---|---|
-| `name` | yes | agent name |
-| `role` | yes | one-line role, shown on the lever tile |
-| `host` | yes | hostname reachable from the box |
-| `port` | yes | port on the host |
+| Field        | Required        | Meaning                                                                                                                         |
+| ------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `name`       | yes             | agent name                                                                                                                      |
+| `role`       | yes             | one-line role, shown on the lever tile                                                                                          |
+| `host`       | yes             | hostname reachable from the box                                                                                                 |
+| `port`       | yes             | port on the host                                                                                                                |
 | `healthPath` | yes in practice | probe path; omitting polls `/health`. Must return JSON (e.g. an object with `ok: true`) — text endpoints render the tile `down` |
-| `runtime` | no | display label; defaults to `openclaw` |
-| `model` | no | model the agent runs |
-| `token` | no | optional gateway token (never leaves the box) |
+| `runtime`    | no              | display label; defaults to `openclaw`                                                                                           |
+| `model`      | no              | model the agent runs                                                                                                            |
+| `token`      | no              | optional gateway token (never leaves the box)                                                                                   |
 
 Entries without `runtime` default by file: OpenClaw and generic lines to
 `openclaw`, Hermes lines to `hermes`. The UI badge map styles

@@ -1,6 +1,6 @@
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
-@import '@fontsource/jetbrains-mono/600.css';
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
 
 /* ============================================================
    LEVERFRAME — signal-box theme
@@ -19,9 +19,9 @@
   --lf-raised: #141516;
   --lf-border: #1f1f1f;
 
-  --ifm-font-family-base: 'JetBrains Mono', monospace;
-  --ifm-font-family-monospace: 'JetBrains Mono', monospace;
-  --ifm-heading-font-family: 'JetBrains Mono', monospace;
+  --ifm-font-family-base: "JetBrains Mono", monospace;
+  --ifm-font-family-monospace: "JetBrains Mono", monospace;
+  --ifm-heading-font-family: "JetBrains Mono", monospace;
   --ifm-font-size-base: 15px;
   --ifm-line-height-base: 1.75;
   --ifm-code-font-size: 88%;
@@ -113,7 +113,7 @@
 }
 
 .header-github-link::before {
-  content: '';
+  content: "";
   width: 22px;
   height: 22px;
   display: flex;
@@ -284,7 +284,7 @@ tr {
 }
 
 /* light mode: keep it tolerable, brand remains dark-first */
-[data-theme='light'] {
+[data-theme="light"] {
   --lf-panel: #f6f6f5;
   --lf-raised: #ffffff;
   --lf-border: #d9dbdc;

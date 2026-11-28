@@ -12,27 +12,27 @@ cabinet-lite is one Node (>= 24, ESM) process. TypeScript compiles to
 `dist/` (`tsc`, `module: nodenext`, strict). No framework, no dependencies
 at runtime — `node:http`, `node:fs`, and `fetch` only.
 
-| Module | Role |
-|---|---|
-| `index.ts` | entrypoint: starts the server, logs the listen line, handles SIGINT/SIGTERM via `instance.stop()` |
-| `server.ts` | HTTP server, snapshot assembly, SSE broadcast, plate refresh loop |
-| `fleet.ts` | roster loading, health polling, transition detection |
-| `plates.ts` | plate fetchers (`fetchCabinetTasks`, `fetchFleetHealth`) and their types |
-| `feed.ts` | in-memory ring buffer (`Feed`, cap 500, newest first) |
-| `ui/index.html` | static shell: all CSS inline, no build step |
-| `ui/app.js` | browser client: SSE listener + renderers |
+| Module          | Role                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------- |
+| `index.ts`      | entrypoint: starts the server, logs the listen line, handles SIGINT/SIGTERM via `instance.stop()` |
+| `server.ts`     | HTTP server, snapshot assembly, SSE broadcast, plate refresh loop                                 |
+| `fleet.ts`      | roster loading, health polling, transition detection                                              |
+| `plates.ts`     | plate fetchers (`fetchCabinetTasks`, `fetchFleetHealth`) and their types                          |
+| `feed.ts`       | in-memory ring buffer (`Feed`, cap 500, newest first)                                             |
+| `ui/index.html` | static shell: all CSS inline, no build step                                                       |
+| `ui/app.js`     | browser client: SSE listener + renderers                                                          |
 
 ## HTTP surface
 
 Exactly four routes, served by a plain `http.createServer` handler.
 Everything else is `404 not found`.
 
-| Route | Method | Meaning |
-|---|---|---|
-| `/` | GET | `ui/index.html` |
-| `/ui/app.js` | GET | `ui/app.js` |
-| `/api/snapshot` | GET | full snapshot as JSON |
-| `/api/stream` | GET | SSE; each event is `event: snapshot` with the full snapshot as data |
+| Route           | Method | Meaning                                                             |
+| --------------- | ------ | ------------------------------------------------------------------- |
+| `/`             | GET    | `ui/index.html`                                                     |
+| `/ui/app.js`    | GET    | `ui/app.js`                                                         |
+| `/api/snapshot` | GET    | full snapshot as JSON                                               |
+| `/api/stream`   | GET    | SSE; each event is `event: snapshot` with the full snapshot as data |
 
 The server listens on `127.0.0.1` only. There are no POST/PUT/DELETE
 handlers anywhere in v1 — read-only by absence.

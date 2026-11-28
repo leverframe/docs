@@ -51,11 +51,11 @@ context across calls. There is no session support for Hermes agents.
 
 ### Arguments
 
-| Argument | Type | Required | Notes |
-|---|---|---|---|
-| `name` | string | yes | Hermes agent name from `hermes-agents.json` |
-| `prompt` | string | yes | User message to send |
-| `timeout_ms` | number | no | Timeout in milliseconds. Default: `60000`, or the `FLEET_BRIDGE_INVOKE_TIMEOUT_MS` value. |
+| Argument     | Type   | Required | Notes                                                                                     |
+| ------------ | ------ | -------- | ----------------------------------------------------------------------------------------- |
+| `name`       | string | yes      | Hermes agent name from `hermes-agents.json`                                               |
+| `prompt`     | string | yes      | User message to send                                                                      |
+| `timeout_ms` | number | no       | Timeout in milliseconds. Default: `60000`, or the `FLEET_BRIDGE_INVOKE_TIMEOUT_MS` value. |
 
 ### Return value
 
@@ -91,14 +91,25 @@ ssh -o BatchMode=yes -o ConnectTimeout=10 {ssh_user}@{host} {binary} -z '<prompt
 ### Example call
 
 ```json
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"invoke_hermes","arguments":{"name":"scribe","prompt":"summarize the attached spec in one line"}}}
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "invoke_hermes",
+    "arguments": {
+      "name": "scribe",
+      "prompt": "summarize the attached spec in one line"
+    }
+  }
+}
 ```
 
 ### Failure modes summary
 
-| Error | Cause |
-|---|---|
-| `unknown hermes agent: {name}` | Name not in `hermes-agents.json`, or the roster failed to load |
-| `timeout after ...ms invoking {name}` | Remote run exceeded the timeout; process killed |
-| `{name} exited {code}: {stderr}` | Non-zero exit — Hermes error, bad binary path, or ssh/auth failure |
-| `ssh spawn failed: {message}` | The `ssh` executable could not be started on the bridge host |
+| Error                                 | Cause                                                              |
+| ------------------------------------- | ------------------------------------------------------------------ |
+| `unknown hermes agent: {name}`        | Name not in `hermes-agents.json`, or the roster failed to load     |
+| `timeout after ...ms invoking {name}` | Remote run exceeded the timeout; process killed                    |
+| `{name} exited {code}: {stderr}`      | Non-zero exit — Hermes error, bad binary path, or ssh/auth failure |
+| `ssh spawn failed: {message}`         | The `ssh` executable could not be started on the bridge host       |

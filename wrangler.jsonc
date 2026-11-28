@@ -3,15 +3,15 @@
   "name": "leverframe-docs",
   "compatibility_date": "2026-11-18",
   "observability": {
-    "enabled": true
+    "enabled": true,
   },
   "assets": {
-    "directory": "build"
+    "directory": "build",
   },
   "routes": [
     {
       "pattern": "docs.leverframe.dev",
-      "custom_domain": true
-    }
-  ]
+      "custom_domain": true,
+    },
+  ],
 }

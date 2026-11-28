@@ -18,7 +18,7 @@
 
 .plate::before,
 .plate::after {
-  content: '';
+  content: "";
   position: absolute;
   width: 14px;
   height: 14px;
@@ -426,7 +426,7 @@
 }
 
 .indexCol a::before {
-  content: '→ ';
+  content: "→ ";
   color: var(--lf-amber-dim);
 }
 

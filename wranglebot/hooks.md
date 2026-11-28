@@ -20,7 +20,9 @@ command hook:
 ```json
 {
   "hooks": {
-    "PreToolUse": [{ "hooks": [{ "type": "command", "command": "wranglebot-hook" }] }]
+    "PreToolUse": [
+      { "hooks": [{ "type": "command", "command": "wranglebot-hook" }] }
+    ]
   }
 }
 ```
@@ -42,12 +44,12 @@ command hook:
 Verdicts map onto the Claude Code hook contract
 (`hookSpecificOutput.permissionDecision`):
 
-| ast-gate verdict | Hook output | Effect in Claude Code |
-| ---------------- | ----------- | --------------------- |
-| `allow` (or nothing to gate) | `permissionDecision: "allow"` with reason | Tool runs |
-| `warn` | `permissionDecision: "ask"` with reason | Approval prompt shown to the user |
-| `deny` | `permissionDecision: "deny"` with reason | Tool blocked |
-| `rewrite` | `permissionDecision: "allow"` plus `updatedInput` | Tool runs with the replaced arguments |
+| ast-gate verdict             | Hook output                                       | Effect in Claude Code                 |
+| ---------------------------- | ------------------------------------------------- | ------------------------------------- |
+| `allow` (or nothing to gate) | `permissionDecision: "allow"` with reason         | Tool runs                             |
+| `warn`                       | `permissionDecision: "ask"` with reason           | Approval prompt shown to the user     |
+| `deny`                       | `permissionDecision: "deny"` with reason          | Tool blocked                          |
+| `rewrite`                    | `permissionDecision: "allow"` plus `updatedInput` | Tool runs with the replaced arguments |
 
 Fail-open is enforced in the hook path: if `gate.inspect` throws, the hook
 returns allow with an internal-error reason rather than blocking the edit.

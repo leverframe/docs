@@ -1,61 +1,61 @@
-import React from 'react';
-import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import Layout from '@theme/Layout';
-import styles from './index.module.css';
+import React from "react";
+import Link from "@docusaurus/Link";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import Layout from "@theme/Layout";
+import styles from "./index.module.css";
 
 const products = [
   {
-    name: 'fleet-bridge',
-    tag: 'MCP · STDIO',
-    desc: 'One tool surface across OpenClaw gateway agents and Hermes agents. Any MCP client — Zed, Claude Code — sees a single roster and pulls any agent by name.',
-    to: '/fleet-bridge',
-    license: 'MIT',
-    meta: ['6 tools', '2 runtimes', '60s default invoke'],
+    name: "fleet-bridge",
+    tag: "MCP · STDIO",
+    desc: "One tool surface across OpenClaw gateway agents and Hermes agents. Any MCP client — Zed, Claude Code — sees a single roster and pulls any agent by name.",
+    to: "/fleet-bridge",
+    license: "MIT",
+    meta: ["6 tools", "2 runtimes", "60s default invoke"],
   },
   {
-    name: 'wranglebot',
-    tag: 'GUARD · CLI',
-    desc: 'Sits between your coding agent and its tools. Dangerous constructs gated before they execute, runaway loops killed by deterministic signals, every decision in a .curt record.',
-    to: '/wranglebot',
-    license: 'BUSL-1.1',
-    meta: ['3 guardrails', 'exit 0/1/2', 'deterministic kills'],
+    name: "wranglebot",
+    tag: "GUARD · CLI",
+    desc: "Sits between your coding agent and its tools. Dangerous constructs gated before they execute, runaway loops killed by deterministic signals, every decision in a .curt record.",
+    to: "/wranglebot",
+    license: "BUSL-1.1",
+    meta: ["3 guardrails", "exit 0/1/2", "deterministic kills"],
   },
   {
-    name: 'tractum',
-    tag: 'CONSENSUS · PY',
-    desc: 'Three agents debate, each signs its own stance, and the result ships as a k-of-n signed receipt anyone can verify — forever.',
-    to: '/tractum',
-    license: 'BUSL-1.1',
-    meta: ['Ed25519 + BIP-340', 'NIP-78 on Nostr', 'v1/v2 payloads'],
+    name: "tractum",
+    tag: "CONSENSUS · PY",
+    desc: "Three agents debate, each signs its own stance, and the result ships as a k-of-n signed receipt anyone can verify — forever.",
+    to: "/tractum",
+    license: "BUSL-1.1",
+    meta: ["Ed25519 + BIP-340", "NIP-78 on Nostr", "v1/v2 payloads"],
   },
   {
-    name: 'cabinet-lite',
-    tag: 'SIGNAL-BOX · UI',
-    desc: 'The cross-runtime fleet dashboard. Read-only v1: what needs you, who is free, what happened — plates bolted into the frame, invoke GO-gated off.',
-    to: '/cabinet-lite',
-    license: 'MIT',
-    meta: ['SSE live feed', 'plate contract', 'read-only v1'],
+    name: "cabinet-lite",
+    tag: "SIGNAL-BOX · UI",
+    desc: "The cross-runtime fleet dashboard. Read-only v1: what needs you, who is free, what happened — plates bolted into the frame, invoke GO-gated off.",
+    to: "/cabinet-lite",
+    license: "MIT",
+    meta: ["SSE live feed", "plate contract", "read-only v1"],
   },
 ];
 
 const tickerItems = [
-  'DOCS BUILT FROM SOURCE',
-  'EVERY PAGE CITES ITS FILES',
-  'fleet-bridge v0.1.1 — MIT',
-  'wranglebot v0.1.1 — BUSL-1.1',
-  'tractum v0.5.0 — BUSL-1.1',
-  'cabinet-lite — the signal box, read-only v1',
-  'PULL = INVOKE AN AGENT',
-  'INTERLOCK CLEAR',
+  "DOCS BUILT FROM SOURCE",
+  "EVERY PAGE CITES ITS FILES",
+  "fleet-bridge v0.1.1 — MIT",
+  "wranglebot v0.1.1 — BUSL-1.1",
+  "tractum v0.5.0 — BUSL-1.1",
+  "cabinet-lite — the signal box, read-only v1",
+  "PULL = INVOKE AN AGENT",
+  "INTERLOCK CLEAR",
 ];
 
 const stats = [
-  { label: 'PAGES', value: '41' },
-  { label: 'PRODUCTS', value: '4' },
-  { label: 'MCP TOOLS', value: '6' },
-  { label: 'GUARDRAILS', value: '5' },
-  { label: 'RECEIPTS', value: 'K-OF-N' },
+  { label: "PAGES", value: "41" },
+  { label: "PRODUCTS", value: "4" },
+  { label: "MCP TOOLS", value: "6" },
+  { label: "GUARDRAILS", value: "5" },
+  { label: "RECEIPTS", value: "K-OF-N" },
 ];
 
 export default function Home() {
@@ -90,7 +90,10 @@ export default function Home() {
               In daily production use on a multi-agent fleet.
             </p>
             <div className={styles.heroCtas}>
-              <Link className="button button--primary button--sm" to="/fleet-bridge">
+              <Link
+                className="button button--primary button--sm"
+                to="/fleet-bridge"
+              >
                 START WITH FLEET-BRIDGE
               </Link>
               <a
@@ -110,7 +113,8 @@ export default function Home() {
               loading="eager"
             />
             <figcaption className={styles.gifCaption}>
-              pull = invoke an agent · 2.2s loop · the throw escapes over the frame
+              pull = invoke an agent · 2.2s loop · the throw escapes over the
+              frame
             </figcaption>
           </figure>
         </section>
@@ -172,7 +176,9 @@ export default function Home() {
             <span className={styles.sectionRule} />
           </div>
           <div className={styles.pipelinePlate}>
-            <pre className={styles.pipelineDiagram}>{`  YOUR AGENT (Claude Code / Codex / Zed / any MCP client)
+            <pre
+              className={styles.pipelineDiagram}
+            >{`  YOUR AGENT (Claude Code / Codex / Zed / any MCP client)
         │
         │  every action passes the gate first
         ▼
@@ -207,7 +213,9 @@ export default function Home() {
               <Link to="/fleet-bridge/getting-started">Getting started</Link>
               <Link to="/fleet-bridge/configuration">Roster config</Link>
               <Link to="/fleet-bridge/tools">Tool reference</Link>
-              <Link to="/fleet-bridge/clients/claude-code">MCP client wiring</Link>
+              <Link to="/fleet-bridge/clients/claude-code">
+                MCP client wiring
+              </Link>
               <Link to="/fleet-bridge/troubleshooting">Troubleshooting</Link>
             </div>
             <div className={styles.indexCol}>

@@ -13,9 +13,9 @@ Check whether a specific fleet agent is healthy. Calls the agent gateway's
 
 ## Arguments
 
-| Argument | Type | Required | Notes |
-|---|---|---|---|
-| `name` | string | yes | Agent name from `agents.json` |
+| Argument | Type   | Required | Notes                         |
+| -------- | ------ | -------- | ----------------------------- |
+| `name`   | string | yes      | Agent name from `agents.json` |
 
 ## Return value
 
@@ -26,20 +26,25 @@ not transform it.
 ## Example call
 
 ```json
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"agent_health","arguments":{"name":"researcher"}}}
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": { "name": "agent_health", "arguments": { "name": "researcher" } }
+}
 ```
 
 Example result (gateway-specific):
 
 ```json
-{"ok":true,"uptime":12345.6}
+{ "ok": true, "uptime": 12345.6 }
 ```
 
 ## Failure modes
 
-| Error | Cause |
-|---|---|
-| `unknown agent: {name}` | Name not in `agents.json` |
+| Error                                                    | Cause                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `unknown agent: {name}`                                  | Name not in `agents.json`                                                 |
 | Abort/network error wrapped as `fleet-bridge error: ...` | Gateway unreachable, connection refused, or the call exceeded the timeout |
 
 The health call is bounded by an abort timeout controlled by

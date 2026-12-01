@@ -18,7 +18,7 @@ const products = [
     tag: 'MCP · GATEWAY',
     desc: 'Consume stdio MCP servers over plain REST — fleet gateway + heartbeat included. npx @leverframe/mcp-bridge and it is serving.',
     to: '/agent-gateway',
-    license: 'BUSL-1.1', // current npm fact — flip to MIT if the F5 license ruling fires
+    license: 'MIT',
     meta: ['npx zero-config', 'stdio → REST', 'heartbeat monitor'],
   },
   {
@@ -26,7 +26,7 @@ const products = [
     tag: 'GUARD · CLI',
     desc: 'Sits between your coding agent and its tools. Dangerous constructs gated before they execute, runaway loops killed by deterministic signals, every decision in a .curt record.',
     to: '/wranglebot',
-    license: 'BUSL-1.1',
+    license: 'MIT',
     meta: ['3 guardrails', 'exit 0/1/2', 'deterministic kills'],
   },
   {

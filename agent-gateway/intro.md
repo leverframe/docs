@@ -27,4 +27,4 @@ Start here:
 - [npm package ↗](https://www.npmjs.com/package/@leverframe/mcp-bridge)
 - [GitHub repo ↗](https://github.com/leverframe/agent-gateway)
 
-License: BUSL-1.1 (see the repo `LICENSE`).
+License: MIT (see the repo [`LICENSE`](https://github.com/leverframe/agent-gateway/blob/master/LICENSE)).

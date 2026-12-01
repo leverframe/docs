@@ -2,6 +2,7 @@ import { themes as prismThemes } from 'prism-react-renderer';
 
 const productInstances = [
   { id: 'fleet-bridge', path: 'fleet-bridge', routeBasePath: 'fleet-bridge' },
+  { id: 'agent-gateway', path: 'agent-gateway', routeBasePath: 'agent-gateway' },
   { id: 'wranglebot', path: 'wranglebot', routeBasePath: 'wranglebot' },
   { id: 'tractum', path: 'tractum', routeBasePath: 'tractum' },
   { id: 'cabinet-lite', path: 'cabinet-lite', routeBasePath: 'cabinet-lite' },

@@ -14,6 +14,14 @@ const products = [
     meta: ['6 tools', '2 runtimes', '60s default invoke'],
   },
   {
+    name: 'agent-gateway',
+    tag: 'MCP · GATEWAY',
+    desc: 'Consume stdio MCP servers over plain REST — fleet gateway + heartbeat included. npx @leverframe/mcp-bridge and it is serving.',
+    to: '/agent-gateway',
+    license: 'BUSL-1.1', // current npm fact — flip to MIT if the F5 license ruling fires
+    meta: ['npx zero-config', 'stdio → REST', 'heartbeat monitor'],
+  },
+  {
     name: 'wranglebot',
     tag: 'GUARD · CLI',
     desc: 'Sits between your coding agent and its tools. Dangerous constructs gated before they execute, runaway loops killed by deterministic signals, every decision in a .curt record.',
@@ -43,8 +51,9 @@ const tickerItems = [
   'DOCS BUILT FROM SOURCE',
   'EVERY PAGE CITES ITS FILES',
   'fleet-bridge v0.1.1 — MIT',
-  'wranglebot v0.1.1 — BUSL-1.1',
-  'tractum v0.5.0 — BUSL-1.1',
+  'wranglebot v0.1.3 — MIT',
+  'tractum v0.6.1 — BUSL-1.1',
+  'NPX @LEVERFRAME/MCP-BRIDGE — MCP OVER PLAIN REST',
   'cabinet-lite — the signal box, read-only v1',
   'PULL = INVOKE AN AGENT',
   'INTERLOCK CLEAR',
@@ -52,7 +61,7 @@ const tickerItems = [
 
 const stats = [
   { label: 'PAGES', value: '41' },
-  { label: 'PRODUCTS', value: '4' },
+  { label: 'PRODUCTS', value: '5' },
   { label: 'MCP TOOLS', value: '6' },
   { label: 'GUARDRAILS', value: '5' },
   { label: 'RECEIPTS', value: 'K-OF-N' },
@@ -209,6 +218,12 @@ export default function Home() {
               <Link to="/fleet-bridge/tools">Tool reference</Link>
               <Link to="/fleet-bridge/clients/claude-code">MCP client wiring</Link>
               <Link to="/fleet-bridge/troubleshooting">Troubleshooting</Link>
+            </div>
+            <div className={styles.indexCol}>
+              <h3 className={styles.indexHead}>agent-gateway</h3>
+              <Link to="/agent-gateway/getting-started">Getting started</Link>
+              <a href="https://registry.npmjs.org/@leverframe/mcp-bridge">npm package ↗</a>
+              <a href="https://github.com/leverframe/agent-gateway">GitHub repo ↗</a>
             </div>
             <div className={styles.indexCol}>
               <h3 className={styles.indexHead}>wranglebot</h3>
